@@ -1,13 +1,3 @@
-# WAP Push Remote Modem Crash (PoC)
-
-Proof-of-concept Android app that sends a crafted 8-byte WAP Push PDU over SMS to a
-target handset. The malformed PDU triggers a `NegativeArraySizeException` in
-`WapPushOverSms.decodeWapPdu`, which goes uncaught in `InboundSmsHandler` and kills
-`com.android.phone` on the receiving device — dropping any active call, including
-emergency calls, with no interaction from the victim.
-
-**Full writeup: https://smsofdeath.com/**
-
 ## Payload
 
 ```
